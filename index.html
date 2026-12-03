@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Список задач: добавляйте дела, отмечайте выполненные и удаляйте ненужные. Список сохраняется в браузере.">
+    <meta name="theme-color" content="#241c18" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+    <title>Список задач</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#new-task">Перейти к новой задаче</a>
+    <noscript>
+      <p class="noscript">Включите JavaScript: без него задачи не добавляются и не сохраняются.</p>
+    </noscript>
+
+    <main class="app">
+      <header class="intro">
+        <div class="intro__content">
+          <p class="eyebrow">Личный список</p>
+          <h1>Список задач</h1>
+          <p class="date" id="today">Сегодня</p>
+          <p class="lede">Записывайте, что нужно сделать. Отмечайте готовое и удаляйте лишнее — после обновления страницы ничего не пропадёт.</p>
+        </div>
+        <div class="stats">
+          <p id="counter">Пока нет задач</p>
+          <div class="meter" aria-hidden="true"><span id="meter-bar"></span></div>
+        </div>
+      </header>
+
+      <section class="board" aria-labelledby="board-title">
+        <div class="board__inner">
+          <h2 id="board-title" class="visually-hidden">Работа со списком</h2>
+
+          <p id="save-error" class="save-error" hidden role="alert"></p>
+
+          <form id="new-task-form" class="composer" autocomplete="off">
+            <div class="composer__row">
+              <label class="visually-hidden" for="new-task">Новая задача</label>
+              <input
+                id="new-task"
+                name="task"
+                type="text"
+                maxlength="300"
+                placeholder="Что нужно сделать?"
+                enterkeyhint="done"
+                autocapitalize="sentences"
+                autocomplete="off"
+              >
+              <button type="submit">Добавить</button>
+            </div>
+            <p id="form-error" class="form-error" hidden role="alert"></p>
+          </form>
+
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Фильтр списка">
+              <button type="button" data-filter="all" aria-pressed="true">Все</button>
+              <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+              <button type="button" data-filter="done" aria-pressed="false">Готовые</button>
+            </div>
+            <button type="button" id="clear-done" class="clear" disabled>Очистить готовые</button>
+          </div>
+
+          <ul id="task-list" class="tasks" aria-label="Список задач"></ul>
+          <p id="empty" class="empty" hidden></p>
+          <p class="note">Список хранится в этом браузере и на сервер не отправляется.</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="status" class="visually-hidden" role="status"></div>
+
+    <template id="task-template">
+      <li class="task">
+        <label class="task__label">
+          <input class="task__input" type="checkbox">
+          <span class="task__box" aria-hidden="true"></span>
+          <span class="task__text"></span>
+        </label>
+        <button type="button" class="task__delete" data-action="delete">Удалить</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
